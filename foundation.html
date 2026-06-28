@@ -1,866 +1,536 @@
-<!-- The Foundation -->
+<!-- The Foundation — Yours, Not Theirs -->
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
   :root {
-    --ink: #16130f;
-    --paper: #f6f2ea;
-    --paper-2: #efe9dd;
-    --rule: #d6cdbb;
-    --signal: #1a4d3a;       /* deep green, the part that stays yours */
-    --signal-soft: #e3ede6;
-    --converge: #b04a2f;      /* terracotta, the pull toward generic */
-    --converge-soft: #f1e1da;
-    --muted: #6b6358;
-    --shadow: rgba(22,19,15,0.10);
+    --peri: #7B83EB;
+    --peri-deep: #5b63c7;
+    --peri-soft: #e7e9fb;
+    --cream: #FAFAF8;
+    --grey: #EAEAEA;
+    --grey-2: #f1f1ef;
+    --ink: #0A0A0A;
+    --ink-soft: #2c2c2c;
+    --rule: #DEDEDA;
+    --muted: #6B7280;
+    --keep: #1f7a4d;
+    --cut: #c2410c;
   }
-
   * { box-sizing: border-box; }
+  .ynt {
+    background: var(--cream); color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6; max-width: 1000px; margin: 0 auto; -webkit-font-smoothing: antialiased;
+  }
+  .ynt .serif { font-family: 'Fraunces', Georgia, serif; }
 
-  .fdn {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-    line-height: 1.55;
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 8px 22px 80px;
-    -webkit-font-smoothing: antialiased;
+  .ynt-nav {
+    height: 60px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 60;
+    background: rgba(250,250,248,0.94); backdrop-filter: blur(10px);
   }
+  .ynt-nav .brand { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+  .ynt-nav .mark { font-size: 17px; color: var(--peri); line-height: 0; }
 
-  .fdn .mono {
-    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  .ynt-hero { background: var(--peri); padding: 56px 36px 52px; position: relative; overflow: hidden; }
+  .ynt-hero .topline {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid rgba(10,10,10,0.85); padding-bottom: 14px; margin-bottom: 30px;
   }
+  .ynt-hero .topline span { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .ynt-hero h1 {
+    font-family: 'Fraunces', Georgia, serif; font-size: clamp(46px, 9vw, 96px); line-height: 0.94;
+    letter-spacing: -0.02em; font-weight: 600; margin: 0; color: var(--ink); max-width: 13ch;
+  }
+  .ynt-hero .sub { margin: 26px 0 0; font-size: clamp(16px, 2vw, 19px); line-height: 1.55; max-width: 54ch; color: var(--ink); }
+  .ynt-burst { position: absolute; right: -40px; bottom: -40px; width: 200px; height: 200px; opacity: 0.9; }
+  @media (max-width: 640px){ .ynt-burst { width: 120px; height: 120px; right: -20px; bottom: -20px; } }
 
-  /* ---- masthead ---- */
-  .fdn-mast {
-    padding: 40px 0 26px;
-    border-bottom: 2px solid var(--ink);
+  .ynt-rail {
+    position: sticky; top: 60px; z-index: 50; background: var(--cream);
+    border-bottom: 1px solid var(--rule); display: flex; padding: 0 36px;
   }
-  .fdn-eyebrow {
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 18px;
-  }
-  .fdn-mast h1 {
-    font-size: clamp(38px, 7vw, 64px);
-    line-height: 0.98;
-    margin: 0 0 18px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .fdn-mast .lede {
-    font-size: clamp(17px, 2.3vw, 20px);
-    max-width: 60ch;
-    margin: 0;
-    color: #2a2620;
-  }
+  .ynt-rail button { flex: 1; background: none; border: none; border-bottom: 3px solid transparent; padding: 16px 8px 13px; cursor: pointer; text-align: left; transition: border-color .15s; }
+  .ynt-rail .num { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1; }
+  .ynt-rail .lbl { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .ynt-rail button[aria-selected="true"] { border-bottom-color: var(--peri); }
+  .ynt-rail button[aria-selected="true"] .lbl { color: var(--ink); }
+  .ynt-rail .num.done { color: var(--peri); }
 
-  /* ---- convergence/signal hero strip ---- */
-  .fdn-strip {
-    margin: 28px 0 0;
-    border: 1px solid var(--rule);
-    background: var(--paper-2);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .fdn-strip > div { padding: 18px 20px; }
-  .fdn-strip .conv { border-right: 1px solid var(--rule); }
-  .fdn-strip h4 {
-    font-family: ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin: 0 0 8px;
-  }
-  .fdn-strip .conv h4 { color: var(--converge); }
-  .fdn-strip .sig h4 { color: var(--signal); }
-  .fdn-strip p { margin: 0; font-size: 14.5px; color: #2a2620; }
-  @media (max-width: 560px){
-    .fdn-strip { grid-template-columns: 1fr; }
-    .fdn-strip .conv { border-right: none; border-bottom: 1px solid var(--rule); }
-  }
+  .ynt-stage { display: none; padding: 48px 36px 0; }
+  .ynt-stage.active { display: block; }
+  .ynt-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--peri-deep); margin: 0 0 14px; }
+  .ynt-stage h2 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(34px, 5.5vw, 58px); line-height: 1.0; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 22px; max-width: 16ch; }
+  .ynt-teach { max-width: 62ch; font-size: 17px; color: var(--ink-soft); }
+  .ynt-teach p { margin: 0 0 17px; }
+  .ynt-teach strong { font-weight: 600; color: var(--ink); }
+  .ynt-pull { font-family: 'Fraunces', Georgia, serif; font-size: clamp(21px, 3vw, 28px); line-height: 1.25; font-weight: 500; color: var(--ink); background: var(--peri-soft); border-left: 4px solid var(--peri); padding: 20px 24px; margin: 28px 0; max-width: 30ch; }
 
-  /* ---- progress rail ---- */
-  .fdn-rail {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    gap: 0;
-    margin: 0 -22px 0;
-    padding: 0 22px;
-  }
-  .fdn-rail button {
-    flex: 1;
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    padding: 14px 6px 11px;
-    cursor: pointer;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    transition: color .15s, border-color .15s;
-    text-align: center;
-  }
-  .fdn-rail button .n {
-    display: block;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 3px;
-    color: var(--ink);
-  }
-  .fdn-rail button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--signal); }
-  .fdn-rail button[aria-selected="true"] .n { color: var(--signal); }
-  .fdn-rail button .done { color: var(--signal); }
+  .ynt-card { margin: 32px 0 0; border: 1.5px solid var(--rule); border-radius: 16px; background: #fff; box-shadow: 0 2px 12px rgba(10,10,10,0.04); overflow: hidden; }
+  .ynt-card-head { padding: 18px 24px; background: var(--grey-2); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .ynt-card-head h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .ynt-card-head .step { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .ynt-card-body { padding: 24px; }
 
-  /* ---- stage ---- */
-  .fdn-stage { display: none; padding-top: 34px; }
-  .fdn-stage.active { display: block; }
+  .ynt-q { margin: 0 0 24px; }
+  .ynt-q:last-child { margin-bottom: 0; }
+  .ynt-q label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .ynt-q .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+  .ynt textarea, .ynt input[type=text] { width: 100%; border: 1.5px solid var(--rule); background: var(--cream); border-radius: 10px; padding: 13px 15px; font-family: inherit; font-size: 15px; color: var(--ink); resize: vertical; line-height: 1.6; transition: border-color .12s, background .12s; }
+  .ynt textarea:focus, .ynt input:focus { outline: none; border-color: var(--peri); background: #fff; }
+  .ynt textarea { min-height: 104px; }
+  .ynt textarea::placeholder, .ynt input::placeholder { color: #b8b8b2; }
 
-  .fdn-kicker {
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--signal);
-    margin: 0 0 10px;
-  }
-  .fdn-stage h2 {
-    font-size: clamp(28px, 4.4vw, 40px);
-    line-height: 1.05;
-    margin: 0 0 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .fdn-teach {
-    font-size: 17px;
-    max-width: 64ch;
-    color: #2a2620;
-  }
-  .fdn-teach p { margin: 0 0 16px; }
-  .fdn-teach strong { font-weight: 600; }
+  .ynt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ynt-chip { border: 1.5px solid var(--rule); background: var(--cream); border-radius: 100px; padding: 8px 15px; font-size: 13.5px; font-family: inherit; color: var(--ink-soft); cursor: pointer; transition: all .12s; user-select: none; }
+  .ynt-chip[aria-pressed="true"] { background: var(--peri); border-color: var(--peri); color: #fff; font-weight: 600; }
 
-  .fdn-pull {
-    border-left: 3px solid var(--signal);
-    padding: 2px 0 2px 18px;
-    margin: 22px 0;
-    font-size: 19px;
-    line-height: 1.4;
-  }
+  .ynt-btn { appearance: none; border: none; background: var(--ink); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; border-radius: 10px; padding: 13px 26px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; transition: opacity .15s, transform .08s; }
+  .ynt-btn:hover { opacity: 0.85; }
+  .ynt-btn:active { transform: translateY(1px); }
+  .ynt-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ynt-btn.peri { background: var(--peri); }
+  .ynt-btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--rule); }
+  .ynt-btn.sm { padding: 7px 14px; font-size: 11px; }
+  .ynt-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+  .ynt-status { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .ynt-status.err { color: var(--cut); }
+  .ynt-spin { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: yntspin .7s linear infinite; display: inline-block; }
+  @keyframes yntspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){ .ynt-spin { animation: none; } }
 
-  /* ---- work blocks ---- */
-  .fdn-work {
-    margin: 30px 0 0;
-    border: 1px solid var(--rule);
-    background: #fffdf8;
-    box-shadow: 0 1px 0 var(--shadow);
-  }
-  .fdn-work-head {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper-2);
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .fdn-work-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
-  .fdn-work-head .step {
-    font-family: ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .fdn-work-body { padding: 20px; }
+  .ynt-out { margin-top: 24px; border: 1.5px solid var(--peri); border-radius: 14px; background: var(--peri-soft); display: none; overflow: hidden; }
+  .ynt-out.show { display: block; }
+  .ynt-out-head { padding: 13px 20px; background: var(--peri); color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ynt-out-head .ynt-btn.ghost { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.4); }
+  .ynt-out-body { padding: 22px; font-size: 15px; white-space: pre-wrap; line-height: 1.65; max-height: 480px; overflow-y: auto; background: #fff; }
+  .ynt-out-body h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--peri-deep); margin: 20px 0 7px; }
+  .ynt-out-body h4:first-child { margin-top: 0; }
 
-  .fdn-q { margin: 0 0 22px; }
-  .fdn-q:last-child { margin-bottom: 0; }
-  .fdn-q label {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0 0 6px;
-  }
-  .fdn-q .hint {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin: 0 0 9px;
-    line-height: 1.45;
-  }
-  .fdn textarea, .fdn input[type=text] {
-    width: 100%;
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    border-radius: 0;
-    padding: 11px 12px;
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--ink);
-    resize: vertical;
-    line-height: 1.5;
-  }
-  .fdn textarea:focus, .fdn input:focus {
-    outline: none;
-    border-color: var(--signal);
-    background: #fff;
-  }
-  .fdn textarea { min-height: 96px; }
+  .ynt-finding { border: 1.5px solid var(--rule); border-radius: 12px; background: #fff; padding: 16px 18px; margin: 0 0 12px; }
+  .ynt-finding .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; display: inline-block; margin-bottom: 9px; }
+  .ynt-finding p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; }
+  .ynt-finding .frag { font-family: 'Fraunces', serif; font-style: italic; color: var(--ink); }
+  .ynt-finding .verdict { display: flex; gap: 8px; }
+  .ynt-finding .verdict button { border: 1.5px solid var(--rule); background: var(--cream); border-radius: 8px; padding: 7px 13px; font-family: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; color: var(--ink-soft); }
+  .ynt-finding .verdict button[data-v="keep"][aria-pressed="true"] { background: var(--keep); border-color: var(--keep); color: #fff; }
+  .ynt-finding .verdict button[data-v="cut"][aria-pressed="true"] { background: var(--cut); border-color: var(--cut); color: #fff; }
 
-  .fdn-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .fdn-chip {
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    padding: 7px 13px;
-    font-size: 13.5px;
-    cursor: pointer;
-    font-family: inherit;
-    color: #2a2620;
-    transition: all .12s;
-    user-select: none;
-  }
-  .fdn-chip[aria-pressed="true"] {
-    background: var(--signal);
-    border-color: var(--signal);
-    color: #fff;
-  }
+  .ynt-drift { margin-top: 24px; border: 2px dashed var(--peri); border-radius: 14px; background: var(--peri-soft); padding: 22px; display: none; text-align: center; }
+  .ynt-drift.show { display: block; }
+  .ynt-drift .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--peri-deep); margin: 0 0 8px; }
+  .ynt-drift .word { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 600; color: var(--ink); }
 
-  /* ---- buttons ---- */
-  .fdn-btn {
-    appearance: none;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: ui-monospace, monospace;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 12px 22px;
-    cursor: pointer;
-    transition: transform .08s, opacity .15s;
-  }
-  .fdn-btn:hover { transform: translateY(-1px); }
-  .fdn-btn:active { transform: translateY(0); }
-  .fdn-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-  .fdn-btn.ghost {
-    background: none;
-    color: var(--ink);
-  }
-  .fdn-btn.signal { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .ynt-export { margin: 56px 36px 0; padding: 36px 0 0; border-top: 2px solid var(--ink); }
+  .ynt-export h2 { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .ynt-export p { color: var(--ink-soft); max-width: 58ch; margin: 0 0 22px; font-size: 16px; }
 
-  .fdn-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
-
-  /* ---- output panel ---- */
-  .fdn-out {
-    margin-top: 22px;
-    border: 1px solid var(--signal);
-    background: var(--signal-soft);
-    display: none;
-  }
-  .fdn-out.show { display: block; }
-  .fdn-out-head {
-    padding: 12px 18px;
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--signal);
-  }
-  .fdn-out-body {
-    padding: 18px;
-    font-size: 15px;
-    white-space: pre-wrap;
-    line-height: 1.6;
-    max-height: 460px;
-    overflow-y: auto;
-  }
-  .fdn-out-body h4 {
-    font-family: ui-monospace, monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin: 18px 0 6px;
-    color: var(--signal);
-  }
-  .fdn-out-body h4:first-child { margin-top: 0; }
-
-  /* convergence findings */
-  .fdn-finding {
-    border: 1px solid var(--rule);
-    background: #fffdf8;
-    padding: 14px 16px;
-    margin: 0 0 12px;
-  }
-  .fdn-finding .tag {
-    font-family: ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    display: inline-block;
-    margin-bottom: 8px;
-  }
-  .fdn-finding .tag.conv { background: var(--converge-soft); color: var(--converge); }
-  .fdn-finding .tag.sig { background: var(--signal-soft); color: var(--signal); }
-  .fdn-finding p { margin: 0 0 10px; font-size: 14.5px; }
-  .fdn-finding .verdict { display: flex; gap: 8px; }
-  .fdn-finding .verdict button {
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    padding: 6px 12px;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .fdn-finding .verdict button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-  .fdn-spinner {
-    display: inline-block;
-    width: 13px; height: 13px;
-    border: 2px solid var(--rule);
-    border-top-color: var(--signal);
-    border-radius: 50%;
-    animation: fdnspin 0.7s linear infinite;
-    vertical-align: middle;
-  }
-  @keyframes fdnspin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ .fdn-spinner { animation: none; } }
-
-  .fdn-status { font-size: 13px; color: var(--muted); font-family: ui-monospace, monospace; }
-  .fdn-err { color: var(--converge); }
-
-  /* drift prompt box */
-  .fdn-drift-final {
-    margin-top: 22px;
-    border: 1px dashed var(--converge);
-    background: var(--converge-soft);
-    padding: 18px;
-    display: none;
-  }
-  .fdn-drift-final.show { display: block; }
-  .fdn-drift-final .lbl {
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--converge);
-    margin: 0 0 6px;
-  }
-  .fdn-drift-final .word {
-    font-family: ui-monospace, monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  /* ---- export ---- */
-  .fdn-export {
-    margin-top: 40px;
-    border-top: 2px solid var(--ink);
-    padding-top: 26px;
-  }
-  .fdn-export h2 { font-size: 26px; margin: 0 0 8px; font-weight: 600; }
-  .fdn-export p { color: #2a2620; margin: 0 0 18px; max-width: 60ch; }
-
-  .fdn-foot {
-    margin-top: 50px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .fdn-locknote {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin: 14px 0 0;
-    font-style: italic;
-  }
+  .ynt-foot { margin: 64px 0 0; padding: 22px 36px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .ynt-foot span { font-size: 13px; color: #b8b6ae; }
+  .ynt-foot .mark { color: var(--peri); font-size: 16px; }
+  .ynt-note { font-size: 13.5px; color: var(--muted); font-style: italic; margin: 16px 0 0; }
 </style>
 
-<div class="fdn">
+<div class="ynt">
 
-  <!-- MASTHEAD -->
-  <div class="fdn-mast">
-    <p class="fdn-eyebrow">The Knowledge Foundation Strategy · Stage One</p>
-    <h1>The Foundation</h1>
-    <p class="lede">Voice added late is polish. Voice added early is architecture. Before you build a single asset, you build the thing underneath it: the rules that keep your work sounding like you, the unstated ones you never agreed to, and the reset you reach for when the model drifts.</p>
-
-    <div class="fdn-strip">
-      <div class="conv">
-        <h4>Convergence</h4>
-        <p>The pull toward generic. Defaults are the path of least resistance, and "don't do this" just moves the model to the next-easiest version of everyone.</p>
-      </div>
-      <div class="sig">
-        <h4>Signal</h4>
-        <p>The part that stays yours. Not word choice. The decisions, the judgment, the way you'd say it that no one else would arrive at.</p>
-      </div>
-    </div>
+  <div class="ynt-nav">
+    <span class="brand">Yours, Not Theirs</span>
+    <span class="mark" id="navmark"></span>
   </div>
 
-  <!-- RAIL -->
-  <div class="fdn-rail" role="tablist" aria-label="Foundation stages">
-    <button role="tab" aria-selected="true" data-go="0"><span class="n" id="rn0">1</span>Voice</button>
-    <button role="tab" aria-selected="false" data-go="1"><span class="n" id="rn1">2</span>Anti-Convergence</button>
-    <button role="tab" aria-selected="false" data-go="2"><span class="n" id="rn2">3</span>Drift-Prompt</button>
+  <div class="ynt-hero">
+    <div class="topline">
+      <span>The Signature</span>
+      <span>Foundation · Stage One</span>
+    </div>
+    <h1>Build the thing underneath.</h1>
+    <p class="sub">You've seen your defaults. The diagnostic shows them once. This builds the system that stops them, in your voice, every time you write: the rules you set, the ones you never agreed to, and the reset for when the model drifts.</p>
+    <svg class="ynt-burst" viewBox="0 0 200 200" id="hero-burst" style="color:#0A0A0A"></svg>
   </div>
 
-  <!-- ============ STAGE 1: VOICE ============ -->
-  <section class="fdn-stage active" data-stage="0">
-    <p class="fdn-kicker">Stated rules · the foundation</p>
-    <h2>Build your Voice</h2>
-    <div class="fdn-teach">
-      <p>Two ways people try to fix voice, and both fall short. One is a prompt generator that writes for you. It costs money and only writes for one purpose. The other is dumping your work into AI and asking it to describe your voice. That version only reflects back what you pasted: word choice, sentence length, the don'ts you named. Good writing is more than the words on the page. It's the decisions underneath them, and a model can't see a decision you haven't made.</p>
-      <p class="fdn-pull">So you do the part it can't. You extract the real material, then you decide.</p>
-      <p>Extraction first. Pull writing that already sounds like you, from wherever it lives. Then the decisions: not just how you write now, but how you want your work to sound, and where you want it sharper or warmer than your natural register. That's the part that makes this yours instead of an average.</p>
-    </div>
+  <div class="ynt-rail" role="tablist" aria-label="Stages">
+    <button role="tab" aria-selected="true" data-go="0"><span class="num" id="rn0">1</span><span class="lbl">Voice</span></button>
+    <button role="tab" aria-selected="false" data-go="1"><span class="num" id="rn1">2</span><span class="lbl">Anti-Convergence</span></button>
+    <button role="tab" aria-selected="false" data-go="2"><span class="num" id="rn2">3</span><span class="lbl">Drift-Prompt</span></button>
+  </div>
 
-    <!-- Extraction -->
-    <div class="fdn-work">
-      <div class="fdn-work-head"><h3>Extraction</h3><span class="step">Step 1 of 2</span></div>
-      <div class="fdn-work-body">
-        <div class="fdn-q">
+  <!-- STAGE 1 -->
+  <section class="ynt-stage active" data-stage="0">
+    <p class="ynt-eyebrow">Stated rules</p>
+    <h2 class="serif">Set your voice.</h2>
+    <div class="ynt-teach">
+      <p>Two ways people try to fix voice, and both fall short. One is a prompt generator that writes for you. It costs money and writes for one purpose. The other is pasting your work into AI and asking it to describe your voice. That only reflects back what you pasted: word choice, sentence length, the don'ts you named. Good writing is more than the words on the page. It's the decisions underneath them, and a model can't see a decision you haven't made.</p>
+      <p class="ynt-pull">So you do the part it can't. Extract the material, then decide.</p>
+      <p>Extraction first. Pull writing that already sounds like you, from wherever it lives. Then the decisions: not just how you write now, but how you want your work to sound, and where you want it sharper or warmer than your natural register. That part is what makes this yours instead of an average.</p>
+    </div>
+    <div class="ynt-card">
+      <div class="ynt-card-head"><h3>Extraction</h3><span class="step">Step 1 of 2</span></div>
+      <div class="ynt-card-body">
+        <div class="ynt-q">
           <label for="v-samples">Paste writing that already sounds like you</label>
-          <p class="hint">Website copy, a post you were proud of, a Slack message, an email, a voice memo you transcribed. Messy is fine. More range is better than more polish. Don't curate it into something safe.</p>
-          <textarea id="v-samples" placeholder="Paste 2–5 pieces here. Separate them however you like."></textarea>
+          <p class="hint">Website copy, a post you were proud of, a Slack message, an email, a transcribed voice memo. Messy is fine. Range beats polish. Don't curate it into something safe.</p>
+          <textarea id="v-samples" placeholder="Paste 2–5 pieces. Separate them however you like."></textarea>
         </div>
-        <div class="fdn-q">
+        <div class="ynt-q">
           <label for="v-love">What about your own writing do you actually like?</label>
-          <p class="hint">Name the moves you'd want kept. The dry aside, the short declarative landing, the way you circle an idea before stating it.</p>
+          <p class="hint">Name the moves worth keeping. The dry aside, the short declarative landing, the way you circle an idea before stating it.</p>
           <textarea id="v-love" placeholder="When I'm writing well, I tend to…"></textarea>
         </div>
       </div>
     </div>
-
-    <!-- Decisions -->
-    <div class="fdn-work">
-      <div class="fdn-work-head"><h3>Decisions</h3><span class="step">Step 2 of 2</span></div>
-      <div class="fdn-work-body">
-        <div class="fdn-q">
+    <div class="ynt-card">
+      <div class="ynt-card-head"><h3>Decisions</h3><span class="step">Step 2 of 2</span></div>
+      <div class="ynt-card-body">
+        <div class="ynt-q">
           <label>How do you want your work to sound?</label>
-          <p class="hint">Pick the qualities you want the model to hold to. You're allowed to choose a register that's better than your worst day. Sometimes we don't love our own writing, and you get to dictate the standard.</p>
-          <div class="fdn-chips" id="v-tone" role="group">
-            <button class="fdn-chip" aria-pressed="false">Straightforward</button>
-            <button class="fdn-chip" aria-pressed="false">Matter-of-fact</button>
-            <button class="fdn-chip" aria-pressed="false">Warm</button>
-            <button class="fdn-chip" aria-pressed="false">Kind</button>
-            <button class="fdn-chip" aria-pressed="false">Dry</button>
-            <button class="fdn-chip" aria-pressed="false">Sharp</button>
-            <button class="fdn-chip" aria-pressed="false">Plain</button>
-            <button class="fdn-chip" aria-pressed="false">Declarative</button>
-            <button class="fdn-chip" aria-pressed="false">Curious</button>
-            <button class="fdn-chip" aria-pressed="false">Certain at the diagnosis</button>
+          <p class="hint">Pick the qualities the model should hold to. You're allowed to choose a register better than your worst day. Sometimes we don't love our own writing, and you get to set the standard.</p>
+          <div class="ynt-chips" id="v-tone" role="group">
+            <button class="ynt-chip" aria-pressed="false">Straightforward</button>
+            <button class="ynt-chip" aria-pressed="false">Matter-of-fact</button>
+            <button class="ynt-chip" aria-pressed="false">Warm</button>
+            <button class="ynt-chip" aria-pressed="false">Kind</button>
+            <button class="ynt-chip" aria-pressed="false">Dry</button>
+            <button class="ynt-chip" aria-pressed="false">Sharp</button>
+            <button class="ynt-chip" aria-pressed="false">Plain</button>
+            <button class="ynt-chip" aria-pressed="false">Declarative</button>
+            <button class="ynt-chip" aria-pressed="false">Curious</button>
+            <button class="ynt-chip" aria-pressed="false">Certain at the diagnosis</button>
           </div>
         </div>
-        <div class="fdn-q">
+        <div class="ynt-q">
           <label for="v-never">What should your work never do?</label>
-          <p class="hint">Naming the don'ts isn't enough on its own, but it's still part of the record. The words you'd never use, the postures you can't stand.</p>
-          <textarea id="v-never" placeholder="Never use hype. No exclamation points. Never open with a hook engineered for screenshots."></textarea>
+          <p class="hint">Naming the don'ts isn't enough on its own, but it's part of the record. The words you'd never use, the postures you can't stand.</p>
+          <textarea id="v-never" placeholder="No hype. No exclamation points. Never open with a hook engineered for screenshots."></textarea>
         </div>
-        <div class="fdn-q">
+        <div class="ynt-q">
           <label for="v-purpose">Where will this voice work, and does it shift by place?</label>
-          <p class="hint">A long-form essay and a quick post can hold the same voice at different volumes. Name the contexts so the foundation can flex without breaking.</p>
+          <p class="hint">A long essay and a quick post can hold the same voice at different volumes. Name the contexts so the voice can flex without breaking.</p>
           <textarea id="v-purpose" placeholder="Long-form on Substack, shorter on LinkedIn, plain in client docs…"></textarea>
         </div>
-
-        <div class="fdn-actions">
-          <button class="fdn-btn signal" id="v-build">Draft my Voice foundation</button>
-          <span class="fdn-status" id="v-status"></span>
+        <div class="ynt-actions">
+          <button class="ynt-btn peri" id="v-build">Draft my voice</button>
+          <span class="ynt-status" id="v-status"></span>
         </div>
       </div>
     </div>
-
-    <div class="fdn-out" id="v-outwrap">
-      <div class="fdn-out-head"><span>Your Voice foundation</span><button class="fdn-btn ghost" id="v-copy" style="padding:6px 12px;font-size:10px;">Copy</button></div>
-      <div class="fdn-out-body" id="v-out"></div>
+    <div class="ynt-out" id="v-outwrap">
+      <div class="ynt-out-head"><span>Your voice, set</span><button class="ynt-btn ghost sm" id="v-copy">Copy</button></div>
+      <div class="ynt-out-body" id="v-out"></div>
     </div>
-    <p class="fdn-locknote">This document is the spine. Everything downstream inherits it. Edit it freely. It's a draft for you to carve, not a finished surface.</p>
+    <p class="ynt-note">This is the spine. Everything downstream inherits it. Edit it freely. It's a draft to carve, not a finished surface.</p>
   </section>
 
-  <!-- ============ STAGE 2: ANTI-CONVERGENCE ============ -->
-  <section class="fdn-stage" data-stage="1">
-    <p class="fdn-kicker">Unstated rules · the surfacing</p>
-    <h2>Anti-Convergence</h2>
-    <div class="fdn-teach">
-      <p>Stated rules are the ones you wrote down. Unstated rules are the ones you never agreed to and can't see, because they look normal. They're the reason a thing you built can come out looking exactly like the thing your friend built. Same structure, same rhythm, same shape, none of it chosen.</p>
-      <p class="fdn-pull">Convergence is what you didn't decide. Signal is what you did.</p>
-      <p>This pass reads a piece of your writing against your Voice foundation and pulls the unstated rules into the open. Some you'll want to cut. Some you'll look at and keep, because they happen to be yours. The point isn't to strip every pattern. It's to make every pattern a choice.</p>
+  <!-- STAGE 2 -->
+  <section class="ynt-stage" data-stage="1">
+    <p class="ynt-eyebrow">Unstated rules</p>
+    <h2 class="serif">Surface what you didn't choose.</h2>
+    <div class="ynt-teach">
+      <p>Stated rules are the ones you wrote down. Unstated rules are the ones you never agreed to and can't see, because they look normal. They're why a thing you built can come out looking exactly like the thing your friend built. Same structure, same rhythm, same shape, none of it decided.</p>
+      <p class="ynt-pull">Convergence is what you didn't choose. Signal is what you did.</p>
+      <p>This pass reads a piece against your voice and pulls the unstated patterns into the open, using the same default types the free diagnostic flags. Some you'll cut. Some you'll keep, because they happen to be yours. The point isn't to strip every pattern. It's to make every pattern a choice.</p>
     </div>
-
-    <div class="fdn-work">
-      <div class="fdn-work-head"><h3>Surface the unstated rules</h3><span class="step">Reads against your Voice foundation</span></div>
-      <div class="fdn-work-body">
-        <div class="fdn-q">
+    <div class="ynt-card">
+      <div class="ynt-card-head"><h3>Surface the unstated rules</h3><span class="step">Reads against your voice</span></div>
+      <div class="ynt-card-body">
+        <div class="ynt-q">
           <label for="ac-text">Paste a piece you want checked</label>
-          <p class="hint">Ideally something AI helped you make, or something you suspect drifted toward generic. This works best after you've built your Voice foundation in Stage 1.</p>
+          <p class="hint">Ideally something AI helped you make, or something you suspect drifted toward generic. Works best after you've set your voice in Stage 1.</p>
           <textarea id="ac-text" placeholder="Paste the draft, post, or page here."></textarea>
         </div>
-        <div class="fdn-actions">
-          <button class="fdn-btn signal" id="ac-run">Detect convergence and signal</button>
-          <span class="fdn-status" id="ac-status"></span>
+        <div class="ynt-actions">
+          <button class="ynt-btn peri" id="ac-run">Detect convergence and signal</button>
+          <span class="ynt-status" id="ac-status"></span>
         </div>
       </div>
     </div>
-
-    <div class="fdn-out" id="ac-outwrap">
-      <div class="fdn-out-head"><span>What the pass found · keep or cut each one</span></div>
-      <div class="fdn-out-body" id="ac-out"></div>
+    <div class="ynt-out" id="ac-outwrap">
+      <div class="ynt-out-head"><span>What the pass found — keep or cut each</span></div>
+      <div class="ynt-out-body" id="ac-out"></div>
     </div>
-    <p class="fdn-locknote">Whatever you mark "cut" gets folded into your foundation as a new stated rule. Whatever you keep stays yours on purpose.</p>
+    <p class="ynt-note">Whatever you cut becomes a stated rule in your foundation. Whatever you keep stays yours on purpose.</p>
   </section>
 
-  <!-- ============ STAGE 3: DRIFT-PROMPT ============ -->
-  <section class="fdn-stage" data-stage="2">
-    <p class="fdn-kicker">The reset · for when it slips</p>
-    <h2>Your Drift-Prompt</h2>
-    <div class="fdn-teach">
-      <p>Drift is not a failure of your foundation. It's a property of the tool. The longer a chat runs, the more the model forgets what you told it at the top, and the harder it pulls back toward its defaults. You can do everything right and still watch an hour of long-form work come out sounding like no one.</p>
-      <p class="fdn-pull">You can't stop drift. You can build a reset button.</p>
-      <p>A Drift-Prompt is a preset block that names the convergence you keep seeing and doubles down on your foundation. You give it a trigger word. When the output starts slipping, you type the word, paste the block, and the model snaps back. An hour spent building this saves the hours you'd otherwise lose fighting and revising, or starting the whole chat over.</p>
+  <!-- STAGE 3 -->
+  <section class="ynt-stage" data-stage="2">
+    <p class="ynt-eyebrow">The reset</p>
+    <h2 class="serif">Build the reset button.</h2>
+    <div class="ynt-teach">
+      <p>Drift is not a failure of your foundation. It's a property of the tool. The longer a chat runs, the more the model forgets what you told it up top, and the harder it pulls toward its defaults. You can do everything right and still watch an hour of long-form work come out sounding like no one.</p>
+      <p class="ynt-pull">You can't stop drift. You can build a reset.</p>
+      <p>A Drift-Prompt is a preset block that names the convergence you keep seeing and doubles down on your foundation. You give it a trigger word. When the output slips, you type the word, paste the block, and the model snaps back. An hour building this saves the hours you'd lose fighting and revising, or starting the chat over.</p>
     </div>
-
-    <div class="fdn-work">
-      <div class="fdn-work-head"><h3>Build the reset</h3><span class="step">Pulls from Stages 1 and 2</span></div>
-      <div class="fdn-work-body">
-        <div class="fdn-q">
+    <div class="ynt-card">
+      <div class="ynt-card-head"><h3>Build the reset</h3><span class="step">Pulls from Stages 1 and 2</span></div>
+      <div class="ynt-card-body">
+        <div class="ynt-q">
           <label for="d-tells">What does "going generic" look like in your work?</label>
-          <p class="hint">The tells you notice when it drifts. The cut findings from Stage 2 are already in here if you ran it. Add the rest from memory.</p>
+          <p class="hint">The tells you notice when it drifts. The cut findings from Stage 2 are already here if you ran it. Add the rest from memory.</p>
           <textarea id="d-tells" placeholder="It starts using em-dashes. It opens with a hook. The sentences get long and even and hedge-y…"></textarea>
         </div>
-        <div class="fdn-q">
+        <div class="ynt-q">
           <label for="d-word">Your trigger word</label>
           <p class="hint">One word you'll type to call the reset. Short, easy, not something you'd type by accident.</p>
           <input type="text" id="d-word" placeholder="reset" maxlength="24" />
         </div>
-        <div class="fdn-actions">
-          <button class="fdn-btn signal" id="d-build">Write my Drift-Prompt</button>
-          <span class="fdn-status" id="d-status"></span>
+        <div class="ynt-actions">
+          <button class="ynt-btn peri" id="d-build">Write my Drift-Prompt</button>
+          <span class="ynt-status" id="d-status"></span>
         </div>
       </div>
     </div>
-
-    <div class="fdn-drift-final" id="d-final">
+    <div class="ynt-drift" id="d-final">
       <p class="lbl">When the output drifts, type this word, then paste the block below</p>
-      <div class="word" id="d-finalword">reset</div>
+      <div class="word serif" id="d-finalword">reset</div>
     </div>
-
-    <div class="fdn-out" id="d-outwrap">
-      <div class="fdn-out-head"><span>Your Drift-Prompt</span><button class="fdn-btn ghost" id="d-copy" style="padding:6px 12px;font-size:10px;">Copy</button></div>
-      <div class="fdn-out-body" id="d-out"></div>
+    <div class="ynt-out" id="d-outwrap">
+      <div class="ynt-out-head"><span>Your Drift-Prompt</span><button class="ynt-btn ghost sm" id="d-copy">Copy</button></div>
+      <div class="ynt-out-body" id="d-out"></div>
     </div>
   </section>
 
-  <!-- EXPORT -->
-  <div class="fdn-export">
-    <h2>Take your Foundation with you</h2>
-    <p>Three artifacts, one document: your Voice foundation, the convergence rules you decided to cut, and your Drift-Prompt. Drop it into the project or chat where you do your real work, so everything you build from here inherits it.</p>
-    <div class="fdn-actions">
-      <button class="fdn-btn" id="ex-md">Download as Markdown</button>
-      <button class="fdn-btn ghost" id="ex-copy">Copy everything</button>
-      <span class="fdn-status" id="ex-status"></span>
+  <div class="ynt-export">
+    <h2 class="serif">Take your Signature with you.</h2>
+    <p>Three artifacts, one document: your voice, the convergence you decided to cut, and your Drift-Prompt. Drop it into the project or chat where you do real work, so everything you build from here inherits it.</p>
+    <div class="ynt-actions">
+      <button class="ynt-btn" id="ex-md">Download as Markdown</button>
+      <button class="ynt-btn ghost" id="ex-copy">Copy everything</button>
+      <span class="ynt-status" id="ex-status"></span>
     </div>
   </div>
 
-  <div class="fdn-foot">Built once, compounds · The Knowledge Foundation Strategy</div>
+  <div class="ynt-foot">
+    <span>A <strong style="color:var(--muted);font-weight:600;">Yours, Not Theirs</strong> tool · yoursnottheirs.com</span>
+    <span class="mark" id="footmark"></span>
+  </div>
 </div>
 
 <script>
 (function(){
-  const $ = (s, r=document) => r.querySelector(s);
-  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 
-  const state = {
-    voiceDoc: "",
-    cutRules: [],      // findings marked cut
-    keptRules: [],     // findings marked keep
-    driftPrompt: "",
-    triggerWord: "reset"
+  function burstSVG(color){
+    const cx=100, cy=100, petals=10, inner=18, outer=86, w=15, r=w;
+    let p='';
+    for(let i=0;i<petals;i++){
+      const a=(i/petals)*Math.PI*2 - Math.PI/2;
+      const dx=Math.cos(a), dy=Math.sin(a), px=-dy, py=dx;
+      const x1=cx+dx*inner+px*w, y1=cy+dy*inner+py*w;
+      const x2=cx+dx*outer+px*w, y2=cy+dy*outer+py*w;
+      const x3=cx+dx*outer-px*w, y3=cy+dy*outer-py*w;
+      const x4=cx+dx*inner-px*w, y4=cy+dy*inner-py*w;
+      p+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r} ${r} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)} L${x4.toFixed(1)} ${y4.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z"/>`;
+    }
+    return `<g fill="${color}">${p}</g>`;
+  }
+  $('#hero-burst').innerHTML = burstSVG('#0A0A0A');
+  const smallMark = `<svg viewBox="0 0 200 200" width="1em" height="1em" style="vertical-align:-0.15em">${burstSVG('currentColor')}</svg>`;
+  $('#navmark').innerHTML = smallMark;
+  $('#footmark').innerHTML = smallMark;
+
+  const CATS = {
+    false_intimacy:{label:"False Intimacy",bg:"#FEF3C7",border:"#F59E0B",fg:"#78350F"},
+    pseudo_depth:{label:"Pseudo-Depth",bg:"#FCE7F3",border:"#DB2777",fg:"#831843"},
+    hedge_phrase:{label:"Hedge Phrase",bg:"#FEF9C3",border:"#CA8A04",fg:"#713F12"},
+    enthusiasm:{label:"Performed Enthusiasm",bg:"#FFE4E6",border:"#E11D48",fg:"#881337"},
+    fragmentation:{label:"Structural Default",bg:"#DBEAFE",border:"#2563EB",fg:"#1E3A8A"},
+    inflation:{label:"Inflation Phrase",bg:"#FFEDD5",border:"#EA580C",fg:"#7C2D12"},
+    pivot:{label:"Pivot Construction",bg:"#EDE9FE",border:"#7C3AED",fg:"#4C1D95"},
+    checkin:{label:"Closing Check-In",bg:"#DCFCE7",border:"#16A34A",fg:"#14532D"},
+    motivational:{label:"Motivational Language",bg:"#E0F2FE",border:"#0284C7",fg:"#0C4A6E"},
+    contrarian:{label:"Contrarian Hook",bg:"#F1F5F9",border:"#64748B",fg:"#334155"},
+    signal:{label:"Signal — yours",bg:"#e8f5ee",border:"#1f7a4d",fg:"#14532d"}
   };
 
-  // ---------- navigation ----------
+  const state = { voiceDoc:"", cutRules:[], keptRules:[], driftPrompt:"", triggerWord:"reset" };
+
   function goTo(i){
-    $$('.fdn-stage').forEach(s => s.classList.toggle('active', +s.dataset.stage === i));
-    $$('.fdn-rail button').forEach(b => b.setAttribute('aria-selected', (+b.dataset.go === i) ? 'true' : 'false'));
-    const wrap = $('.fdn');
-    window.scrollTo({ top: wrap.offsetTop, behavior: 'smooth' });
+    $$('.ynt-stage').forEach(s=>s.classList.toggle('active',+s.dataset.stage===i));
+    $$('.ynt-rail button').forEach(b=>b.setAttribute('aria-selected',(+b.dataset.go===i)?'true':'false'));
+    window.scrollTo({top:$('.ynt-rail').offsetTop-60,behavior:'smooth'});
   }
-  $$('.fdn-rail button').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.go)));
+  $$('.ynt-rail button').forEach(b=>b.addEventListener('click',()=>goTo(+b.dataset.go)));
+  function markDone(i){ const el=$('#rn'+i); el.textContent='✲'; el.classList.add('done'); }
 
-  function markDone(i){ const el = $('#rn'+i); el.textContent = '✓'; el.classList.add('done'); }
+  $$('#v-tone .ynt-chip').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')));
+  const tones=()=>$$('#v-tone .ynt-chip[aria-pressed="true"]').map(c=>c.textContent.trim());
 
-  // ---------- chips ----------
-  $$('#v-tone .fdn-chip').forEach(c =>
-    c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed')==='true'?'false':'true'))
-  );
-  function selectedTones(){
-    return $$('#v-tone .fdn-chip[aria-pressed="true"]').map(c => c.textContent.trim());
-  }
-
-  // ---------- API ----------
-  async function callClaude(systemText, userText){
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1000,
-        system: systemText,
-        messages: [{ role: "user", content: userText }]
-      })
+  async function callClaude(system,user){
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system,messages:[{role:"user",content:user}]})
     });
-    if(!res.ok){ throw new Error("API "+res.status); }
-    const data = await res.json();
-    return (data.content || [])
-      .filter(b => b.type === "text")
-      .map(b => b.text).join("\n").trim();
+    if(!res.ok) throw new Error("API "+res.status);
+    const d=await res.json();
+    return (d.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
   }
+  function busy(btn,st,on,msg){ btn.disabled=on; st.classList.remove('err'); st.innerHTML=on?'<span class="ynt-spin"></span> '+(msg||'Working…'):(msg||''); }
+  function fences(t){ return t.replace(/^```(json|markdown)?/i,'').replace(/```$/,'').trim(); }
+  function esc(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function mdLite(t){ return esc(t).replace(/^#{1,3} (.*)$/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^\s*[-*] (.*)$/gm,'• $1'); }
 
-  function busy(btn, statusEl, on, msg){
-    btn.disabled = on;
-    statusEl.classList.remove('fdn-err');
-    statusEl.innerHTML = on ? '<span class="fdn-spinner"></span> ' + (msg||'Working…') : (msg||'');
-  }
+  const VOICE_SYS=`You help an expert formalize their writing voice into a reusable foundation they paste into AI tools so everything they create sounds like them. This is not a summary of word choice. The value is the judgment underneath the words: decisions a model cannot infer on its own.
 
-  function stripFences(t){ return t.replace(/^```(json|markdown)?/i,'').replace(/```$/,'').trim(); }
+Write the document in clean Markdown with these sections, in the person's own register where detectable:
+## How this voice sounds  (3-5 plain sentences on the actual texture, drawn from their samples)
+## Stated rules  (concrete do/don't rules from what they told you)
+## Moves to keep  (signature moves worth preserving)
+## Moves to avoid  (their named don'ts)
+## Register by context  (how it flexes across the places they named)
 
-  // ============ STAGE 1: VOICE ============
-  const VOICE_SYSTEM = `You help an expert formalize their writing voice into a reusable Voice Foundation document that they will paste into AI tools so everything they create sounds like them.
+Be specific and prescriptive. Name real patterns in their samples. Do not invent a personality they didn't show. If a sample is thin, say what you can and note where to add more. No hype, no filler, no meta-commentary. Output only the document, starting with the first ## header.`;
 
-This is not a summary of word choice. The value is in the judgment underneath the words: the decisions a model cannot infer on its own. You are turning their raw material and stated decisions into a clear, prescriptive document.
+  $('#v-build').addEventListener('click',async()=>{
+    const samples=$('#v-samples').value.trim(), st=$('#v-status');
+    if(!samples){ st.classList.add('err'); st.textContent='Paste at least one sample first.'; return; }
+    busy($('#v-build'),st,true,'Reading your material…');
+    const user=`WRITING SAMPLES:\n${samples}\n\n---\nWHAT THEY LIKE ABOUT THEIR WRITING:\n${$('#v-love').value.trim()||'(not specified)'}\n\nTONES CHOSEN: ${tones().join(', ')||'(none)'}\n\nNEVER DO:\n${$('#v-never').value.trim()||'(not specified)'}\n\nWHERE USED:\n${$('#v-purpose').value.trim()||'(not specified)'}\n\nWrite their voice foundation now.`;
+    try{
+      const out=fences(await callClaude(VOICE_SYS,user));
+      state.voiceDoc=out; $('#v-out').innerHTML=mdLite(out); $('#v-outwrap').classList.add('show');
+      busy($('#v-build'),st,false,'Draft ready. Carve it.'); markDone(0);
+    }catch(e){ busy($('#v-build'),st,false,''); st.classList.add('err'); st.textContent='Could not reach the model. Try again.'; }
+  });
+  $('#v-copy').addEventListener('click',()=>copy(state.voiceDoc,$('#v-copy')));
 
-Write the document in clean Markdown with these sections, using the person's own register where you can detect it:
-## How this voice sounds  (3-5 plain sentences describing the actual texture, drawn from their samples)
-## Stated rules  (specific do and don't rules, concrete, drawn from what they told you)
-## Words and moves to keep  (the signature moves worth preserving)
-## Words and moves to avoid  (their named don'ts)
-## Register by context  (how the voice flexes across the places they named)
+  const AC_SYS=`You detect convergence (unstated patterns pulling writing toward generic AI defaults) and signal (patterns distinctively the writer's own) in a piece of writing, judged against their voice foundation.
 
-Rules for you: Be specific and prescriptive, not generic. Quote or name real patterns you see in their samples. Do not invent a personality they didn't show. If a sample is thin, say what you can and note where they should add more. No hype, no filler, no meta-commentary. Output only the document, starting with the first ## header.`;
+Use ONLY these convergence category keys: false_intimacy, pseudo_depth, hedge_phrase, enthusiasm, fragmentation, inflation, pivot, checkin, motivational, contrarian. For distinctive strengths use category "signal".
 
-  $('#v-build').addEventListener('click', async () => {
-    const samples = $('#v-samples').value.trim();
-    const love = $('#v-love').value.trim();
-    const tones = selectedTones();
-    const never = $('#v-never').value.trim();
-    const purpose = $('#v-purpose').value.trim();
-    const status = $('#v-status');
+Definitions:
+false_intimacy — performed closeness: "I want to be real with you", "I see you"
+pseudo_depth — profundity signals without payoff: "at its core", "the truth is"
+hedge_phrase — needless undercutting: "worth noting", "one thing to consider"
+enthusiasm — stock hype: "excited to announce", "game-changing"
+fragmentation — one-sentence paragraphs for manufactured tension, not real rhythm
+inflation — ordinary inflated to revolution: "transform", "paradigm shift"
+pivot — the flip: "it's not X, it's Y", "not just X but Y"
+checkin — approval-seeking closers: "does that make sense?"
+motivational — generic encouragement: "you've got this"
+contrarian — contrarian posture as formulaic hook
 
-    if(!samples){ status.classList.add('fdn-err'); status.textContent = 'Paste at least one writing sample first.'; return; }
+Return ONLY a JSON array, no fences, no preamble. 4 to 7 objects:
+{"type":"convergence"|"signal","category":"<key>","pattern":"short name","detail":"1-2 plain sentences with a short quoted fragment from their text","suggestion":"if convergence, what to do instead in their voice; if signal, why keep it"}
 
-    busy($('#v-build'), status, true, 'Reading your material…');
-    const user = `WRITING SAMPLES (extraction):\n${samples}\n\n---\nWHAT THEY LIKE ABOUT THEIR OWN WRITING:\n${love || '(not specified)'}\n\nTONES THEY CHOSE: ${tones.join(', ') || '(none selected)'}\n\nWHAT IT SHOULD NEVER DO:\n${never || '(not specified)'}\n\nWHERE IT WILL BE USED:\n${purpose || '(not specified)'}\n\nWrite their Voice Foundation document now.`;
+Order convergence first. Don't flag things they explicitly stated as intentional rules. Judge against their foundation, not generic 'good writing'.`;
 
-    try {
-      const out = stripFences(await callClaude(VOICE_SYSTEM, user));
-      state.voiceDoc = out;
-      $('#v-out').innerHTML = mdLite(out);
-      $('#v-outwrap').classList.add('show');
-      busy($('#v-build'), status, false, 'Draft ready. Carve it.');
-      markDone(0);
-    } catch(e){
-      busy($('#v-build'), status, false, '');
-      status.classList.add('fdn-err');
-      status.textContent = 'Could not reach the model. Try again in a moment.';
-    }
+  $('#ac-run').addEventListener('click',async()=>{
+    const text=$('#ac-text').value.trim(), st=$('#ac-status');
+    if(!text){ st.classList.add('err'); st.textContent='Paste a piece first.'; return; }
+    busy($('#ac-run'),st,true,'Reading against your voice…');
+    const user=`VOICE FOUNDATION:\n${state.voiceDoc||'(not built — judge against distinctive human voice)'}\n\n---\nPIECE:\n${text}\n\nReturn the JSON array now.`;
+    try{
+      let raw=fences(await callClaude(AC_SYS,user));
+      const a=raw.indexOf('['),b=raw.lastIndexOf(']');
+      if(a>=0&&b>=0) raw=raw.slice(a,b+1);
+      renderFindings(JSON.parse(raw)); $('#ac-outwrap').classList.add('show');
+      busy($('#ac-run'),st,false,'Decide each: keep or cut.'); markDone(1);
+    }catch(e){ busy($('#ac-run'),st,false,''); st.classList.add('err'); st.textContent='Could not read it cleanly. Try again or shorten.'; }
   });
 
-  $('#v-copy').addEventListener('click', () => copyText(state.voiceDoc, $('#v-copy')));
-
-  // ============ STAGE 2: ANTI-CONVERGENCE ============
-  const AC_SYSTEM = `You detect convergence (unstated patterns that pull writing toward generic AI defaults) and signal (patterns that are distinctively the writer's own) in a piece of writing.
-
-You are given the writer's Voice Foundation (if available) and a piece of their writing. Find the UNSTATED rules: structural and stylistic patterns the writer almost certainly did not consciously choose. For each, decide whether it reads as convergence (generic, could be anyone) or signal (distinctively theirs).
-
-Return ONLY a JSON array, no preamble, no markdown fences. 4 to 7 objects. Each object:
-{"type":"convergence" | "signal", "pattern":"short name of the pattern", "detail":"one or two plain sentences: where it shows up and why it reads generic or distinctive", "suggestion":"if convergence, what to do instead in their voice; if signal, why it's worth keeping"}
-
-Order them convergence-first. Be concrete and quote short fragments from their text. Do not flag things they explicitly stated as intentional rules in their foundation. Judge against their foundation, not against generic 'good writing'.`;
-
-  $('#ac-run').addEventListener('click', async () => {
-    const text = $('#ac-text').value.trim();
-    const status = $('#ac-status');
-    if(!text){ status.classList.add('fdn-err'); status.textContent = 'Paste a piece to check first.'; return; }
-
-    busy($('#ac-run'), status, true, 'Reading against your foundation…');
-    const user = `VOICE FOUNDATION:\n${state.voiceDoc || '(not built yet — judge against distinctive human voice generally)'}\n\n---\nPIECE TO CHECK:\n${text}\n\nReturn the JSON array now.`;
-
-    try {
-      let raw = stripFences(await callClaude(AC_SYSTEM, user));
-      const start = raw.indexOf('['), end = raw.lastIndexOf(']');
-      if(start>=0 && end>=0) raw = raw.slice(start, end+1);
-      const findings = JSON.parse(raw);
-      renderFindings(findings);
-      $('#ac-outwrap').classList.add('show');
-      busy($('#ac-run'), status, false, 'Decide each one: keep or cut.');
-      markDone(1);
-    } catch(e){
-      busy($('#ac-run'), status, false, '');
-      status.classList.add('fdn-err');
-      status.textContent = 'Could not read it cleanly. Try again or shorten the piece.';
-    }
-  });
-
-  function renderFindings(findings){
-    const wrap = $('#ac-out');
-    wrap.innerHTML = '';
-    state.cutRules = []; state.keptRules = [];
-    findings.forEach((f, i) => {
-      const el = document.createElement('div');
-      el.className = 'fdn-finding';
-      const isConv = f.type === 'convergence';
-      el.innerHTML = `
-        <span class="tag ${isConv?'conv':'sig'}">${isConv?'Convergence':'Signal'}</span>
-        <p><strong>${esc(f.pattern||'')}</strong>. ${esc(f.detail||'')}</p>
+  function renderFindings(items){
+    const wrap=$('#ac-out'); wrap.innerHTML=''; state.cutRules=[]; state.keptRules=[];
+    items.forEach((f,i)=>{
+      const m=CATS[f.category]||CATS.hedge_phrase;
+      const el=document.createElement('div'); el.className='ynt-finding';
+      el.innerHTML=`<span class="tag" style="background:${m.bg};border:1px solid ${m.border};color:${m.fg}">${m.label}</span>
+        <p><strong>${esc(f.pattern||'')}</strong>. ${esc((f.detail||'')).replace(/&quot;([^&]+)&quot;/,'"<span class=frag>$1</span>"')}</p>
         <p style="color:var(--muted);font-size:13.5px;">${esc(f.suggestion||'')}</p>
         <div class="verdict" data-i="${i}">
           <button data-v="keep">Keep · it's mine</button>
           <button data-v="cut">Cut · make it a rule</button>
         </div>`;
       wrap.appendChild(el);
-      const buttons = $$('.verdict[data-i="'+i+'"] button', wrap);
-      buttons.forEach(btn => btn.addEventListener('click', () => {
-        buttons.forEach(b => b.setAttribute('aria-pressed','false'));
-        btn.setAttribute('aria-pressed','true');
-        const rule = (f.pattern||'') + ': ' + (f.suggestion||f.detail||'');
-        state.cutRules = state.cutRules.filter(r => !r.startsWith((f.pattern||'')+':'));
-        state.keptRules = state.keptRules.filter(r => !r.startsWith((f.pattern||'')+':'));
-        if(btn.dataset.v === 'cut') state.cutRules.push(rule);
-        else state.keptRules.push((f.pattern||'') + ': kept on purpose');
-        syncDriftTells();
+      const btns=$$('.verdict[data-i="'+i+'"] button',wrap);
+      btns.forEach(btn=>btn.addEventListener('click',()=>{
+        btns.forEach(b=>b.setAttribute('aria-pressed','false')); btn.setAttribute('aria-pressed','true');
+        const key=(f.pattern||'');
+        state.cutRules=state.cutRules.filter(r=>!r.startsWith(key+':'));
+        state.keptRules=state.keptRules.filter(r=>!r.startsWith(key+':'));
+        if(btn.dataset.v==='cut') state.cutRules.push(key+': '+(f.suggestion||f.detail||''));
+        else state.keptRules.push(key+': kept on purpose');
+        syncDrift();
       }));
     });
   }
-
-  function syncDriftTells(){
+  function syncDrift(){
     if(!state.cutRules.length) return;
-    const box = $('#d-tells');
-    const auto = state.cutRules.map(r => '- ' + r).join('\n');
-    const marker = '\n\n[from Anti-Convergence]\n';
-    const base = box.value.split(marker)[0];
-    box.value = base + marker + auto;
+    const box=$('#d-tells'), marker='\n\n[from Anti-Convergence]\n';
+    const base=box.value.split(marker)[0];
+    box.value=base+marker+state.cutRules.map(r=>'- '+r).join('\n');
   }
 
-  // ============ STAGE 3: DRIFT-PROMPT ============
-  const DRIFT_SYSTEM = `You write a "Drift-Prompt": a reset block an expert pastes into an AI chat when the output has drifted toward generic. The block reminds the model of the writer's voice and names the specific convergence to correct.
+  const DRIFT_SYS=`You write a "Drift-Prompt": a reset block an expert pastes into an AI chat when output has drifted toward generic. It reminds the model of the writer's voice and names the specific convergence to correct.
 
-You are given their Voice Foundation, the convergence patterns they chose to cut, and the tells they notice when it drifts. Write a tight, direct reset block the model will obey. Structure:
-
-1. One line that re-establishes who's writing and the core of the voice.
-2. A short list of the specific drift tells to stop doing right now (use their named convergence).
-3. A short list of what to do instead, pulled from their foundation.
+Given their voice foundation, the convergence they chose to cut, and the tells they notice, write a tight reset block the model will obey:
+1. One line re-establishing who's writing and the core of the voice.
+2. A short list of specific drift tells to stop now (use their named convergence).
+3. A short list of what to do instead, from their foundation.
 4. One closing line that re-anchors the standard.
 
-Write it as a paste-ready instruction TO the model (second person: "You are writing as…"). Keep it under 200 words. Plain and prescriptive. No hype. Output only the block.`;
+Write it as a paste-ready instruction TO the model (second person: "You are writing as…"). Under 200 words. Plain and prescriptive. No hype. Output only the block.`;
 
-  $('#d-build').addEventListener('click', async () => {
-    const tells = $('#d-tells').value.trim();
-    const word = ($('#d-word').value.trim() || 'reset');
-    const status = $('#d-status');
-    state.triggerWord = word;
-
-    busy($('#d-build'), status, true, 'Writing your reset…');
-    const user = `VOICE FOUNDATION:\n${state.voiceDoc || '(not built — infer from the tells below)'}\n\nCONVERGENCE THEY CUT:\n${state.cutRules.join('\n') || '(none recorded)'}\n\nDRIFT TELLS THEY NOTICE:\n${tells || '(not specified)'}\n\nTRIGGER WORD: ${word}\n\nWrite the Drift-Prompt block now.`;
-
-    try {
-      const out = stripFences(await callClaude(DRIFT_SYSTEM, user));
-      state.driftPrompt = out;
-      $('#d-out').innerHTML = mdLite(out);
-      $('#d-outwrap').classList.add('show');
-      $('#d-finalword').textContent = word;
-      $('#d-final').classList.add('show');
-      busy($('#d-build'), status, false, 'Reset ready. Save the word.');
-      markDone(2);
-    } catch(e){
-      busy($('#d-build'), status, false, '');
-      status.classList.add('fdn-err');
-      status.textContent = 'Could not reach the model. Try again in a moment.';
-    }
+  $('#d-build').addEventListener('click',async()=>{
+    const tells=$('#d-tells').value.trim(), word=($('#d-word').value.trim()||'reset'), st=$('#d-status');
+    state.triggerWord=word;
+    busy($('#d-build'),st,true,'Writing your reset…');
+    const user=`VOICE FOUNDATION:\n${state.voiceDoc||'(not built — infer from tells)'}\n\nCONVERGENCE CUT:\n${state.cutRules.join('\n')||'(none)'}\n\nDRIFT TELLS:\n${tells||'(not specified)'}\n\nTRIGGER WORD: ${word}\n\nWrite the Drift-Prompt now.`;
+    try{
+      const out=fences(await callClaude(DRIFT_SYS,user));
+      state.driftPrompt=out; $('#d-out').innerHTML=mdLite(out); $('#d-outwrap').classList.add('show');
+      $('#d-finalword').textContent=word; $('#d-final').classList.add('show');
+      busy($('#d-build'),st,false,'Reset ready. Save the word.'); markDone(2);
+    }catch(e){ busy($('#d-build'),st,false,''); st.classList.add('err'); st.textContent='Could not reach the model. Try again.'; }
   });
+  $('#d-copy').addEventListener('click',()=>copy(state.driftPrompt,$('#d-copy')));
 
-  $('#d-copy').addEventListener('click', () => copyText(state.driftPrompt, $('#d-copy')));
-
-  // ---------- export ----------
   function buildExport(){
-    const wordLabel = state.triggerWord || 'reset';
-    let cutBlock = state.cutRules.length
-      ? state.cutRules.map(r => '- ' + r).join('\n')
-      : '_(none recorded yet)_';
-    let keptBlock = state.keptRules.length
-      ? state.keptRules.map(r => '- ' + r).join('\n')
-      : '';
-    return `# My Foundation
-_The Knowledge Foundation Strategy · Stage One_
+    const w=state.triggerWord||'reset';
+    const cut=state.cutRules.length?state.cutRules.map(r=>'- '+r).join('\n'):'_(none recorded yet)_';
+    const kept=state.keptRules.length?'\n**Kept on purpose:**\n'+state.keptRules.map(r=>'- '+r).join('\n'):'';
+    return `# My Signature
+_Yours, Not Theirs · Foundation_
 
 ---
 
 # 1 · Voice
 
-${state.voiceDoc || '_(not built yet)_'}
+${state.voiceDoc||'_(not built yet)_'}
 
 ---
 
-# 2 · Anti-Convergence — rules I decided to cut
+# 2 · Anti-Convergence — rules I cut
 
-These are unstated patterns I chose to stop. Treat them as stated rules now.
+Unstated patterns I chose to stop. Treat as stated rules now.
 
-${cutBlock}
-${keptBlock ? '\n**Kept on purpose:**\n'+keptBlock : ''}
+${cut}${kept}
 
 ---
 
 # 3 · Drift-Prompt
 
-When the output drifts toward generic, type **${wordLabel}** and paste this block:
+When output drifts toward generic, type **${w}** and paste this block:
 
-${state.driftPrompt || '_(not built yet)_'}
+${state.driftPrompt||'_(not built yet)_'}
 
 ---
 
 _Built once, compounds._`;
   }
-
-  $('#ex-md').addEventListener('click', () => {
-    const blob = new Blob([buildExport()], {type:'text/markdown'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'my-foundation.md';
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-    $('#ex-status').textContent = 'Downloaded.';
+  $('#ex-md').addEventListener('click',()=>{
+    const blob=new Blob([buildExport()],{type:'text/markdown'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='my-signature.md'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    $('#ex-status').textContent='Downloaded.';
   });
-  $('#ex-copy').addEventListener('click', () => copyText(buildExport(), null, $('#ex-status')));
+  $('#ex-copy').addEventListener('click',()=>copy(buildExport(),null,$('#ex-status')));
 
-  // ---------- helpers ----------
-  function copyText(text, btn, statusEl){
-    if(!text){ if(statusEl) statusEl.textContent = 'Nothing to copy yet.'; return; }
-    navigator.clipboard.writeText(text).then(() => {
-      if(btn){ const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(()=>btn.textContent=o, 1400); }
-      if(statusEl){ statusEl.textContent = 'Copied to clipboard.'; }
+  function copy(text,btn,st){
+    if(!text){ if(st) st.textContent='Nothing to copy yet.'; return; }
+    navigator.clipboard.writeText(text).then(()=>{
+      if(btn){ const o=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=o,1400); }
+      if(st) st.textContent='Copied to clipboard.';
     });
-  }
-  function esc(s){ return (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
-  function mdLite(t){
-    return esc(t)
-      .replace(/^### (.*)$/gm, '<h4>$1</h4>')
-      .replace(/^## (.*)$/gm, '<h4>$1</h4>')
-      .replace(/^# (.*)$/gm, '<h4>$1</h4>')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/^\s*[-*] (.*)$/gm, '• $1');
   }
 })();
 </script>
